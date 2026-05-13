@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hakkımızda • FitZone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="ust">
+    <nav class="menu">
+      <a class="logo" href="index.html">
+       
+        <img src="gorsel/logo.png" alt="FitZone Logo">
+        <span>FitZone</span>
+      </a>
+
+      <button class="hamburger" aria-label="Menüyü Aç/Kapat" aria-expanded="false" aria-controls="menuLinkler">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="linkler" id="menuLinkler">
+        <a href="index.html#hizmetler">Hizmetler</a>
+        <a href="hakkimizda.html" aria-current="page">Hakkımızda</a>
+        <a href="index.html#galeri">Galeri</a>
+        <a class="buton" href="index.html#iletisim">İletişim</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="icerik">
+    <section class="sayfa_kapak">
+      <div class="kapak_yazi">
+        <h1>Hakkımızda</h1>
+        <p>FitZone; sade program, doğru teknik ve sürdürülebilir motivasyon üzerine kuruldu.</p>
+      </div>
+      <img class="kapak_gorsel" src="gorsel/salon2.jpg" alt="Salon görseli">
+    </section>
+
+    <section class="bolum">
+      <div class="kartlar">
+        <article class="kart">
+          <h2>Bizim yaklaşım</h2>
+          <p>
+            Herkesin hedefi farklı. Biz önce alışkanlıkları oturtuyoruz: doğru form, düzenli takip,
+            küçük ama sürekli ilerleme.
+          </p>
+        </article>
+
+        <article class="kart">
+          <h2>Salon kültürü</h2>
+          <p>
+            Gösteriş değil sonuç. Temiz ekipman, ferah alan, sakin atmosfer ve saygılı bir ortam.
+          </p>
+        </article>
+
+        <article class="kart">
+          <h2>Neyi vaat ediyoruz?</h2>
+          <ul class="liste">
+            <li>Gerçekçi hedef belirleme</li>
+            <li>Program + ölçüm + takip</li>
+            <li>Motivasyon değil disiplin</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <div class="bolum_baslik">
+        <h2>Kısa Hikaye</h2>
+        <p>2021’de küçük bir stüdyo ile başladık, şimdi daha geniş bir alanda devam ediyoruz.</p>
+      </div>
+
+      <div class="iki_sutun">
+        <div class="yazi_kutu">
+          <p>
+            Üyelerimizin en çok sevdiği şey: “baskı yok, düzen var”. İster yağ yakımı ister güç,
+            planı birlikte kuruyoruz.
+          </p>
+          <p>
+            İstersen anasayfaya dönüp iletişim bölümünden deneme dersi isteği bırakabilirsin.
+          </p>
+          <a class="buton" href="index.html#iletisim">Deneme Dersi Al</a>
+        </div>
+
+        <div class="resim_kutu">
+          <img src="gorsel/salon3.jpg" alt="Salon ortamı">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="alt_icerik">
+      <p>© <span id="yil"></span> FitZone</p>
+      <a href="index.html" class="yukari">Anasayfa</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yil").textContent = new Date().getFullYear();
+
+    const btn = document.querySelector(".hamburger");
+    const linkler = document.querySelector(".linkler");
+    btn.addEventListener("click", () => {
+      const acik = linkler.classList.toggle("acik");
+      btn.setAttribute("aria-expanded", acik ? "true" : "false");
+    });
+    linkler.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => linkler.classList.remove("acik"));
+    });
+  </script>
+</body>
+</html>
